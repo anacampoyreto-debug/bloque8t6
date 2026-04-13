@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit 6 · Block 8 · Training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:linear-gradient(135deg,#2f0f46,#6d28d9,#ec4899);color:#222}
+.wrap{max-width:1100px;margin:auto}
+.card{background:white;padding:20px;border-radius:18px;margin-bottom:15px}
+h2{color:#7c3aed}
+.eng{font-weight:bold;font-size:20px}
+.pron{font-style:italic;color:#666}
+button{margin-top:8px;padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+.speak{background:#7c3aed;color:white}
+.slow{background:#2563eb;color:white}
+.option{display:block;width:100%;margin-top:6px;background:#eee}
+.input{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid #ccc}
+.good{color:green}
+.bad{color:red}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card">
+<h2>🧪 Block 8 · TRAINING MODE</h2>
+<p>Automatiza. Aquí ya no piensas, reaccionas.</p>
+</div>
+
+<!-- TEST -->
+
+<div class="card">
+<h2>1) Test</h2>
+
+<div class="eng">“Too” significa:</div>
+<button class="option" onclick="check(this,false)">a) suficiente</button>
+<button class="option" onclick="check(this,true)">b) demasiado ✔</button>
+
+<div class="eng">“Enough” significa:</div>
+<button class="option" onclick="check(this,true)">a) suficiente ✔</button>
+<button class="option" onclick="check(this,false)">b) demasiado</button>
+
+</div>
+
+<!-- COMPLETE -->
+
+<div class="card">
+<h2>2) Complete</h2>
+
+<div class="eng">It is too ______</div>
+<div class="pron">it iz tu ______</div>
+<button class="speak" onclick="speak('It is too expensive')">🔊 SPEAK</button>
+<button class="slow" onclick="speakSlow('It is too expensive')">🐢 SLOW</button>
+
+<input class="input" id="c1" placeholder="expensive">
+<button onclick="checkFill('c1','expensive')">Check</button>
+
+<div class="eng">I have ______ money</div>
+<div class="pron">ai jav ______ mani</div>
+<button class="speak" onclick="speak('I have enough money')">🔊 SPEAK</button>
+<button class="slow" onclick="speakSlow('I have enough money')">🐢 SLOW</button>
+
+<input class="input" id="c2" placeholder="enough">
+<button onclick="checkFill('c2','enough')">Check</button>
+
+</div>
+
+<!-- TRANSFORM -->
+
+<div class="card">
+<h2>3) Transform</h2>
+
+<div class="eng">I work → He said he worked</div>
+<button class="speak" onclick="speak('He said he worked')">🔊 SPEAK</button>
+<button class="slow" onclick="speakSlow('He said he worked')">🐢 SLOW</button>
+
+<input class="input" id="t1" placeholder="I buy clothes">
+<button onclick="transform('t1')">Transform</button>
+
+<div id="out"></div>
+
+</div>
+
+<!-- SPEED -->
+
+<div class="card">
+<h2>4) Speed reaction</h2>
+
+<div class="eng">Say fast: too expensive</div>
+<button class="speak" onclick="speak('too expensive')">🔊</button>
+<button class="slow" onclick="speakSlow('too expensive')">🐢</button>
+
+<div class="eng">Say fast: big enough</div>
+<button class="speak" onclick="speak('big enough')">🔊</button>
+<button class="slow" onclick="speakSlow('big enough')">🐢</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="card">
+<h2>🏆 Final automation</h2>
+
+<textarea class="input" id="final" placeholder="Write 3 sentences using too / enough / because"></textarea>
+
+<button onclick="speakFree('final')" class="speak">🔊 SPEAK</button>
+<button onclick="speakFreeSlow('final')" class="slow">🐢 SLOW</button>
+
+</div>
+
+</div>
+
+<script>
+function getVoice(){
+let voices=speechSynthesis.getVoices();
+return voices.find(v=>v.lang.includes("en"))||voices[0];
+}
+
+function speak(text){
+let u=new SpeechSynthesisUtterance(text);
+u.voice=getVoice();
+u.rate=0.9;
+speechSynthesis.speak(u);
+}
+
+function speakSlow(text){
+let u=new SpeechSynthesisUtterance(text);
+u.voice=getVoice();
+u.rate=0.6;
+speechSynthesis.speak(u);
+}
+
+function speakFree(id){
+let t=document.getElementById(id).value;
+if(t) speak(t);
+}
+
+function speakFreeSlow(id){
+let t=document.getElementById(id).value;
+if(t) speakSlow(t);
+}
+
+function check(btn,correct){
+btn.style.background=correct?"green":"red";
+}
+
+function checkFill(id,correct){
+let v=document.getElementById(id).value;
+alert(v===correct?"✔ Correct":"❌ Try again");
+}
+
+function transform(id){
+let t=document.getElementById(id).value;
+document.getElementById("out").innerHTML="<b>He said he "+t+"ed</b>";
+}
+</script>
+
+</body>
+</html>
